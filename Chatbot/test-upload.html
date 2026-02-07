@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Receipt Upload Test</title>
+  </head>
+  <body>
+    <h2>Upload Grocery Bill</h2>
+
+    <form
+  action="http://localhost:3000/upload"
+  method="POST"
+  enctype="multipart/form-data"
+>
+
+      <input type="file" name="bill" accept="image/*" required />
+      <br /><br />
+      <button type="submit">Upload</button>
+    </form>
+  </body>
+</html>

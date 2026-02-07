@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h3>Food Assistant Test</h3>
+
+    <input
+      id="q"
+      placeholder="What should I cook today?"
+      style="width: 300px"
+    />
+    <button onclick="ask()">Ask</button>
+
+    <pre id="out"></pre>
+
+    <script>
+      async function ask() {
+        const question = document.getElementById("q").value;
+
+        console.log("Sending question:", question);
+
+        const res = await fetch("http://localhost:3000/chat/query", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ question }),
+        });
+
+        const data = await res.json();
+        console.log("Response:", data);
+
+        document.getElementById("out").innerText =
+          data.reply || JSON.stringify(data, null, 2);
+      }
+    </script>
+  </body>
+</html>
